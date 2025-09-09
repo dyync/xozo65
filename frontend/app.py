@@ -1059,7 +1059,7 @@ def image_generate(image_model,image_prompt,image_device,image_compute_type):
 
 
 
-def video_input_generate(video_input_toggle,video_input_prompt,video_input_upload):  
+def video_input_generate(video_input_toggle,video_input_prompt,video_input_upload,video_image_model,video_image_device,video_image_compute_type):  
     
     try:
 
@@ -2366,7 +2366,14 @@ def create_app():
 
                 with gr.Row() as row_video_generate:
                     btn_video_generate = gr.Button("Video generate")
-                
+
+                with gr.Row(visible=True) as row_video_image:
+                    with gr.Accordion(("Video ImageSettings"), open=False, visible=True) as acc_video_image_settings:
+                        video_image_model=gr.Dropdown(defaults_frontend['image_models'], label="Model ID", info="Select a Image model")
+                        
+                        video_image_device=gr.Radio(["cpu", "cuda"], value="cuda", label="Select architecture", info="Your system supports CUDA!. Make sure all drivers installed. /checkcuda if cuda")
+                        video_image_compute_type=gr.Radio(["torch.float16", "torch.float32"], value="torch.float16", label="Compute type", info="Select a compute type")
+
                 with gr.Row(visible=True) as row_video:
                     with gr.Accordion(("Settings"), open=False, visible=True) as acc_video:
 
@@ -2456,7 +2463,7 @@ def create_app():
        
         btn_video_generate.click(
             video_input_generate,
-            [video_input_toggle,video_input_prompt,video_input_upload],
+            [video_input_toggle,video_input_prompt,video_input_upload,video_image_model,video_image_device,video_image_compute_type],
             [video_image_output,video_image_output_path]
         ).then(
             video_generate,
