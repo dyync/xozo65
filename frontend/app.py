@@ -1083,10 +1083,10 @@ def video_input_generate(video_input_toggle,video_input_prompt,video_input_uploa
 
             response = requests.post(IMAGE_URL, json={
                 "method": "generate_image",
-                "image_model": image_model,
+                "image_model": video_image_model,
                 "image_prompt": video_input_prompt,
-                "image_device": image_device,
-                "image_compute_type": image_compute_type
+                "image_device": video_image_device,
+                "image_compute_type": video_image_compute_type
             })
 
             print(f'[video_input_generate] >> got response #22222 == 200 ... building json ... {response}')
